@@ -1,0 +1,26 @@
+# Gradle build outputs
+build/
+.gradle/
+
+# Gradle wrapper jar (keep properties, ignore the binary)
+gradle/wrapper/gradle-wrapper.jar
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.classpath
+*.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Compiled class files
+*.class
+
+# Log files
+*.log
