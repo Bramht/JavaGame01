@@ -1,0 +1,43 @@
+
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.example'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+application {
+    mainClass = 'com.example.Main'
+}
+
+jar {
+    archiveBaseName = 'railway-java-app'
+    archiveVersion = ''
+
+    manifest {
+        attributes(
+            'Main-Class': 'com.example.Main',
+            'Implementation-Title': 'RailWayJava17',
+            'Implementation-Version': project.version
+        )
+    }
+
+    // Fat JAR: bundle all runtime dependencies into the output jar
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
